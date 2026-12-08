@@ -1,10 +1,9 @@
 #! /usr/bin/env python3
 #
-#  StreamRecorder v1.55 - Update: 28.01.2026
+#  StreamRecorder v1.55 - Update: 08.12.2026
 #
 ###############################################################################################################
 
-from tkinter import *
 import tkinter as tk
 import tkinter.filedialog as fdialog
 import tkinter.colorchooser as chooser
@@ -297,7 +296,7 @@ Master.option_add("*Dialog.msg.wrapLength", "50i")           # Messagebox Zeilen
 try:                                                         # Button für versteckte Dateien
     try:
         Master.tk.call("tk_getOpenFile", "-foobarbaz")
-    except TclError:
+    except tk.TclError:
         pass
     Master.tk.call("set", "::tk::dialog::file::showHiddenBtn", "1")
     Master.tk.call("set", "::tk::dialog::file::showHiddenVar", "0")
@@ -1091,6 +1090,7 @@ def EPG_Anzeigen(land):
             idx = Sender_Liste.curselection()[0]
             ch_id = "&channel_id=" + epgID[idx]
             URL = link + datum + ch_id                                  # URL zusammenbauen
+            Info_Liste.delete("0", "end")
             if NO_EPG:
                 Info_Liste.insert("end", "  Python Requests Module not found.")
             else:
